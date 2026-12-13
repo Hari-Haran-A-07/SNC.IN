@@ -719,7 +719,7 @@ window.selectVehicle = function(vehicleId) {
           <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
           Direct Dispatch Call
         </a>
-        <a href="https://wa.me/917373399937?text=Dispatch%20Inquiry%20for%20Crane%20${v.id}%20(${v.reg})%20at%20${encodeURIComponent(v.location)}" target="_blank" class="btn-cat-secondary flex-1 text-center">
+        <a href="https://wa.me/917373399937?text=Dispatch%20Inquiry%20for%20Crane%20${v.id}%20(${v.reg})%20at%20${encodeURIComponent(v.location)}" target="_blank" rel="noopener noreferrer" class="btn-cat-secondary flex-1 text-center">
           WhatsApp Dispatch
         </a>
       </div>
@@ -800,7 +800,7 @@ function initLoadCalculator() {
         </div>
 
         <div class="mt-4 flex flex-col sm:flex-row gap-2">
-          <a href="https://wa.me/917373399937?text=Hello%20SNC,%20I%20used%20your%20Load%20Calculator:%20Weight%20${weight}T,%20Radius%20${radius}m,%20Height%20${height}m.%20Recommended:%20${encodeURIComponent(recommendedModel)}.%20Please%20provide%20quotation." target="_blank" class="btn-cat-primary text-center flex-1 text-sm py-2.5">
+          <a href="https://wa.me/917373399937?text=Hello%20SNC,%20I%20used%20your%20Load%20Calculator:%20Weight%20${weight}T,%20Radius%20${radius}m,%20Height%20${height}m.%20Recommended:%20${encodeURIComponent(recommendedModel)}.%20Please%20provide%20quotation." target="_blank" rel="noopener noreferrer" class="btn-cat-primary text-center flex-1 text-sm py-2.5">
             Book This Crane on WhatsApp
           </a>
           <a href="tel:+917373399937" class="btn-cat-secondary text-center text-sm py-2.5">
