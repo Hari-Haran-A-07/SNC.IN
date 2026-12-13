@@ -23,19 +23,46 @@ function initMobileNav() {
   const mobileDrawer = document.getElementById('mobileDrawer');
   const closeBtn = document.getElementById('closeMobileDrawer');
 
+  const setDrawerState = (isOpen) => {
+    if (!mobileDrawer) return;
+    mobileDrawer.classList.toggle('hidden', !isOpen);
+    mobileDrawer.setAttribute('aria-hidden', String(!isOpen));
+    document.body.style.overflow = isOpen ? 'hidden' : 'auto';
+    if (toggleBtn) {
+      toggleBtn.setAttribute('aria-expanded', String(isOpen));
+    }
+  };
+
+  if (mobileDrawer) {
+    mobileDrawer.setAttribute('role', 'dialog');
+    mobileDrawer.setAttribute('aria-modal', 'true');
+    mobileDrawer.setAttribute('aria-hidden', String(mobileDrawer.classList.contains('hidden')));
+    mobileDrawer.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => setDrawerState(false));
+    });
+  }
+
   if (toggleBtn && mobileDrawer) {
+    toggleBtn.setAttribute('aria-expanded', 'false');
     toggleBtn.addEventListener('click', () => {
-      mobileDrawer.classList.toggle('hidden');
-      document.body.style.overflow = mobileDrawer.classList.contains('hidden') ? 'auto' : 'hidden';
+      setDrawerState(mobileDrawer.classList.contains('hidden'));
     });
   }
 
   if (closeBtn && mobileDrawer) {
+    closeBtn.setAttribute('aria-label', 'Close Navigation Drawer');
     closeBtn.addEventListener('click', () => {
-      mobileDrawer.classList.add('hidden');
-      document.body.style.overflow = 'auto';
+      setDrawerState(false);
+      if (toggleBtn) toggleBtn.focus();
     });
   }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && mobileDrawer && !mobileDrawer.classList.contains('hidden')) {
+      setDrawerState(false);
+      if (toggleBtn) toggleBtn.focus();
+    }
+  });
 }
 
 /* ============================================================
@@ -471,6 +498,7 @@ window.openWorkDetail = function(workId) {
   `;
 
   modal.classList.add('open');
+  modal.setAttribute('aria-hidden', 'false');
 };
 
 /* ============================================================
@@ -727,6 +755,7 @@ window.selectVehicle = function(vehicleId) {
   `;
 
   modal.classList.add('open');
+  modal.setAttribute('aria-hidden', 'false');
 };
 
 /* ============================================================
@@ -824,35 +853,54 @@ function initBookingModal() {
   const closeBtn = document.getElementById('closeBookingModal');
   const form = document.getElementById('craneBookingForm');
 
+  const closeModal = (targetModal) => {
+    if (!targetModal) return;
+    targetModal.classList.remove('open');
+    targetModal.setAttribute('aria-hidden', 'true');
+  };
+
+  document.querySelectorAll('.snc-modal-backdrop').forEach(backdrop => {
+    backdrop.setAttribute('role', 'dialog');
+    backdrop.setAttribute('aria-modal', 'true');
+    backdrop.setAttribute('aria-hidden', String(!backdrop.classList.contains('open')));
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) {
+        closeModal(backdrop);
+      }
+    });
+  });
+
   if (openBtns.length > 0 && modal) {
     openBtns.forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.preventDefault();
         modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        const firstInput = modal.querySelector('input, select, button');
+        if (firstInput) firstInput.focus();
       });
     });
   }
 
   if (closeBtn && modal) {
-    closeBtn.addEventListener('click', () => {
-      modal.classList.remove('open');
-    });
+    closeBtn.setAttribute('aria-label', 'Close Booking Modal');
+    closeBtn.addEventListener('click', () => closeModal(modal));
   }
-
-  // Close when clicking modal backdrop
-  document.querySelectorAll('.snc-modal-backdrop').forEach(backdrop => {
-    backdrop.addEventListener('click', (e) => {
-      if (e.target === backdrop) {
-        backdrop.classList.remove('open');
-      }
-    });
-  });
 
   // Modal close buttons
   document.querySelectorAll('.close-modal-trigger').forEach(btn => {
     btn.addEventListener('click', () => {
-      btn.closest('.snc-modal-backdrop').classList.remove('open');
+      closeModal(btn.closest('.snc-modal-backdrop'));
     });
+  });
+
+  // Dismiss any open dialog on Escape
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.snc-modal-backdrop.open').forEach(openModal => {
+        closeModal(openModal);
+      });
+    }
   });
 
   if (form) {
