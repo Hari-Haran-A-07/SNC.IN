@@ -4,6 +4,14 @@ All notable changes to the SNC enterprise platform are documented in this file.
 
 ---
 
+## [1.2.1] — 2026-12-13 — Hotline & 12T–16T Fleet Standardization
+
+### Changed
+- **Contacts**: Replaced primary hotline number `+91 7373399937` with `+91 7373399936` across all pages, WhatsApp links, JSON-LD, `security.txt`, and `README.md`
+- **Fleet**: Standardized crane catalog, booking dropdowns, fleet tracker telemetry, completed works showcase, and load calculator to accurately reflect SNC's **12T to 16T** mobile hydraulic fleet (ACE 12XW, ACE 14XW, ACE 16XW, and dual 12T–16T tandem rigging) and removed unstocked higher-tonnage tiers
+
+---
+
 ## [1.2.0] — 2026-12-13 — Accessibility, Navigation & UX Polish
 
 ### Added

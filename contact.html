@@ -74,8 +74,8 @@
         </div>
       </div>
       <div class="flex items-center gap-4">
-        <a href="tel:+917373399937" class="font-bold text-white hover:text-cat-yellow transition flex items-center gap-1.5">
-          <i class="fa-solid fa-phone text-cat-yellow"></i> +91 7373399937
+        <a href="tel:+917373399936" class="font-bold text-white hover:text-cat-yellow transition flex items-center gap-1.5">
+          <i class="fa-solid fa-phone text-cat-yellow"></i> +91 7373399936
         </a>
       </div>
     </div>
@@ -199,7 +199,7 @@
             <div class="space-y-2 mt-3 text-xs">
               <div class="flex items-center justify-between">
                 <span class="text-zinc-400">Dispatch Desk 1:</span>
-                <a href="tel:+917373399937" class="font-extrabold text-white hover:text-cat-yellow">+91 7373399937</a>
+                <a href="tel:+917373399936" class="font-extrabold text-white hover:text-cat-yellow">+91 7373399936</a>
               </div>
               <div class="flex items-center justify-between">
                 <span class="text-zinc-400">Dispatch Desk 2:</span>
@@ -249,13 +249,11 @@
                 <div>
                   <label class="cat-label">Equipment Model Required</label>
                   <select id="contactCraneType" class="cat-input">
+                    <option>ACE 12XW Pick & Carry (12T)</option>
                     <option>ACE 14XW Pick & Carry (14T)</option>
                     <option>ACE 16XW Heavy Hydraulic (16T)</option>
-                    <option>50-Ton Telescopic Mobile Crane</option>
-                    <option>80-Ton Rough Terrain Crane</option>
-                    <option>100T - 250T All-Terrain Heavy Crane</option>
-                    <option>Dual-Crane Tandem Rigging</option>
-                    <option>40T Breakdown Tow Truck</option>
+                    <option>Dual-Crane Tandem Rigging (12T - 16T)</option>
+                    <option>Emergency Breakdown Recovery (12T - 16T)</option>
                   </select>
                 </div>
                 <div>
@@ -325,7 +323,7 @@
         <div class="absolute bottom-4 left-4 bg-black/90 p-4 border border-cat-yellow text-xs space-y-1 rounded-sm hidden sm:block">
           <div class="font-extrabold text-cat-yellow uppercase">SRI NEYA CRANE SERVICES HQ</div>
           <div class="text-zinc-300">Kullanampatti Petrol Bunk, Ponnagaram, Natham Byepass, Dindigul</div>
-          <div class="text-white font-bold">24/7 Hotline: +91 7373399937</div>
+          <div class="text-white font-bold">24/7 Hotline: +91 7373399936</div>
         </div>
       </div>
 
@@ -350,7 +348,7 @@
         </div>
         <div>
           <h4 class="text-white font-bold uppercase mb-3">Direct Dispatch Lines</h4>
-          <p class="text-white font-bold">+91 7373399937</p>
+          <p class="text-white font-bold">+91 7373399936</p>
           <p class="text-zinc-300">+91 8870268899</p>
           <p class="text-zinc-300">+91 9042815504</p>
         </div>
@@ -384,7 +382,7 @@
 
       if (window.validateSncPhone && !window.validateSncPhone(phone, phoneEl)) return;
 
-      const url = `https://wa.me/917373399937?text=CRANE%20INQUIRY%20FROM%20WEBSITE:%0AName:%20${encodeURIComponent(name)}%0APhone:%20${encodeURIComponent(phone)}%0AEquipment:%20${encodeURIComponent(craneType)}%0ALocation:%20${encodeURIComponent(location)}%0AWeight:%20${encodeURIComponent(weight)}%0AUrgency:%20${encodeURIComponent(urgency)}%0ADetails:%20${encodeURIComponent(msg)}`;
+      const url = `https://wa.me/917373399936?text=CRANE%20INQUIRY%20FROM%20WEBSITE:%0AName:%20${encodeURIComponent(name)}%0APhone:%20${encodeURIComponent(phone)}%0AEquipment:%20${encodeURIComponent(craneType)}%0ALocation:%20${encodeURIComponent(location)}%0AWeight:%20${encodeURIComponent(weight)}%0AUrgency:%20${encodeURIComponent(urgency)}%0ADetails:%20${encodeURIComponent(msg)}`;
 
       if (window.showToast) {
         showToast("Inquiry verified! Connecting to SNC Dispatch on WhatsApp...");

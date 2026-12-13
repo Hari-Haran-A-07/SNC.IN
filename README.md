@@ -16,7 +16,7 @@ Designed strictly following the **Caterpillar Corporate Design System** ([career
 - **1,500+ Works Completed Real-Time Dashboard:** Filterable and searchable database of 1,542+ completed commercial lifts across Tamil Nadu.
 - **Live GPS Fleet Tracking Portal (`/tracking`):** Simulated real-time operations dashboard with interactive regional map canvas showing active mobile cranes and recovery units.
 - **24/7 Emergency Breakdown Command Center (`/emergency`):** Priority dispatch interface with direct hotline integration and 1-minute SOS dispatch routing.
-- **Interactive Load & Capacity Estimator:** Real-time load calculations recommending appropriate crane models (ACE 14XW, ACE 16XW, 50T Mobile, 80T Rough Terrain, 150T All-Terrain, Tandem Lifts).
+- **Interactive Load & Capacity Estimator:** Real-time load calculations recommending appropriate 12T–16T crane models (ACE 12XW, ACE 14XW, ACE 16XW, Dual Tandem Lifts).
 - **Interactive HQ Location Map (`/contact`):** Embedded Google Maps centered at **Kullanampatti Petrol Bunk, Ponnagaram, Natham Byepass, Dindigul**.
 - **PWA-Ready:** Offline caching via service worker, installable manifest, SVG favicon.
 - **SEO-Optimised:** robots.txt, sitemap.xml, JSON-LD structured data, Open Graph & Twitter Card tags on all pages.
@@ -28,7 +28,7 @@ Designed strictly following the **Caterpillar Corporate Design System** ([career
 - **Company:** SRI NEYA CRANE SERVICES (SNC)
 - **Head Office:** Kullanampatti Petrol Bunk, Ponnagaram, Natham Byepass, Dindigul, Tamil Nadu
 - **24/7 Hotlines:** 
-  - `+91 7373399937`
+  - `+91 7373399936`
   - `+91 8870268899`
   - `+91 9042815504`
 - **Hours:** 24/7 / 365 Days Uninterrupted Operations
@@ -39,7 +39,7 @@ Designed strictly following the **Caterpillar Corporate Design System** ([career
 | Page | URL | Description |
 |------|-----|-------------|
 | Homepage | `index.html` | Hero, Slide Gallery, 1500+ Works Dashboard & Load Calculator |
-| Fleet Catalog | `fleet.html` | Categorized Fleet (10T to 250T) & Specifications |
+| Fleet Catalog | `fleet.html` | Categorized Fleet (12T to 16T) & Specifications |
 | Projects | `projects.html` | 1,500+ Completed Projects & Heavy Lifting Works Hub |
 | Fleet Tracking | `tracking.html` | Live Vehicle & Fleet Telemetry Tracking Portal |
 | Emergency | `emergency.html` | 24/7 Emergency Support & Highway Breakdown Rescue |

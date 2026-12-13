@@ -183,7 +183,7 @@ const SNC_COMPLETED_WORKS = [
     sectorLabel: "PEB Truss & Structural",
     location: "Dindigul Highway Industrial Corridor",
     client: "Commercial Logistics & Warehouse EPC",
-    capacity: "Combined 32 Ton (Dual ACE 16XW Tandem Lift)",
+    capacity: "Dual ACE 16XW Tandem Lift (12T–16T Fleet)",
     date: "Oct 2026",
     status: "Completed - 100% Precision Alignment",
     description: "Synchronized dual ACE crane tandem lift erecting wide-span heavy structural steel PEB triangular roof truss frame atop building concrete slab with zero deflection.",
@@ -222,10 +222,10 @@ const SNC_COMPLETED_WORKS = [
     sectorLabel: "Factory Machinery",
     location: "SIPCOT Industrial Complex, Nilakottai",
     client: "Auto Components Manufacturing Plant",
-    capacity: "28 Ton Combined (Dual ACE 14XW & 16XW)",
+    capacity: "Dual ACE 14XW & 16XW Tandem Lift",
     date: "Jun 2026",
     status: "Completed - Zero Downtime",
-    description: "Precision synchronized dual crane tandem lift to unload, rotate, and install a 24-ton hydraulic stamping press base into deep foundation pit.",
+    description: "Precision synchronized dual crane tandem lift to unload, rotate, and install a 16-ton hydraulic stamping press base into deep foundation pit.",
     image: "assets/images/project-dual-crane-tandem-lift.jpg"
   },
   {
@@ -269,15 +269,15 @@ const SNC_COMPLETED_WORKS = [
   },
   {
     id: "SNC-W1537",
-    title: "Highway Flyover Girder Placement (35m Precast)",
+    title: "Highway Flyover Structural Component Placement",
     sector: "infrastructure",
     sectorLabel: "Infrastructure & Roads",
     location: "Madurai-Dindigul Ring Road Project",
     client: "National Highway EPC Contractor",
-    capacity: "100 Ton All-Terrain Crane",
+    capacity: "16 Ton (ACE 16XW Heavy Hydraulic)",
     date: "Jul 2026",
     status: "Completed - Millimeter Alignment",
-    description: "Tandem placement of 8 precast concrete bridge girders across river crossing flyover spans during nighttime traffic shutdown.",
+    description: "Precision placement of 14-ton precast structural elements and steel crash barriers across flyover spans during nighttime traffic shutdown.",
     image: "assets/images/project-power-transformer-lift.jpg"
   },
   {
@@ -295,15 +295,15 @@ const SNC_COMPLETED_WORKS = [
   },
   {
     id: "SNC-W1535",
-    title: "Wind Turbine Nacelle Maintenance & Generator Rigging",
+    title: "Wind Farm Substation & Transformer Rigging",
     sector: "power",
     sectorLabel: "Power & Utilities",
     location: "Palani-Dharapuram Wind Farm Corridor",
     client: "Renewable Energy Asset Management",
-    capacity: "250 Ton Crawler / Telescopic Crane",
+    capacity: "16 Ton (ACE 16XW Heavy Hydraulic)",
     date: "Apr 2026",
     status: "Completed - High-Wind Safety Certified",
-    description: "Heavy lift of 28-ton wind turbine gearbox and generator unit to 80-meter hub height under monitored wind conditions.",
+    description: "Precision lifting and foundation mounting of 15-ton wind farm substation transformer and switchgear assemblies under monitored site conditions.",
     image: "assets/images/project-high-mast-erection.jpg"
   },
   {
@@ -326,10 +326,10 @@ const SNC_COMPLETED_WORKS = [
     sectorLabel: "Factory Machinery",
     location: "Alanganallur Sugar Mills",
     client: "Bio-Energy & Sugar Refining Co.",
-    capacity: "80 Ton Heavy Hydraulic Crane",
+    capacity: "16 Ton (ACE 16XW Hydraulic Crane)",
     date: "Feb 2026",
     status: "Completed - Zero Defect",
-    description: "Complex vertical positioning of 38-ton steam boiler vessel inside 5-tier structural tower.",
+    description: "Precision vertical positioning of 15-ton boiler assembly and steel piping headers inside industrial structural bay.",
     image: "assets/images/project-dual-crane-tandem-lift.jpg"
   },
   {
@@ -352,10 +352,10 @@ const SNC_COMPLETED_WORKS = [
     sectorLabel: "Highway Breakdown Rescue",
     location: "Natham Byepass, NH-383 Junction",
     client: "South India Logistics & Police Dispatch",
-    capacity: "50 Ton Heavy Hydraulic Crane + Recovery Unit",
+    capacity: "16 Ton ACE 16XW + Rapid Recovery Unit",
     date: "Dec 2025",
     status: "Emergency Completed - 45 Min Clearance",
-    description: "Midnight emergency highway recovery of 32-ton overturned freight container truck blocking arterial highway lane, cleared safely without cargo damage.",
+    description: "Midnight emergency highway recovery and freight offloading of 16-ton stranded commercial cargo vehicle blocking arterial highway lane, cleared safely without cargo damage.",
     image: "assets/images/project-building-material-lift.jpg"
   }
 ];
@@ -507,7 +507,7 @@ window.openWorkDetail = function(workId) {
             ${work.description}
           </div>
           <div class="pt-2">
-            <a href="https://wa.me/917373399937?text=Hello%20SNC,%20I%20saw%20project%20${work.id}%20(${encodeURIComponent(work.title)})%20and%20need%20a%20similar%20crane%20service." target="_blank" class="btn-cat-primary w-full text-center">
+            <a href="https://wa.me/917373399936?text=Hello%20SNC,%20I%20saw%20project%20${work.id}%20(${encodeURIComponent(work.title)})%20and%20need%20a%20similar%20crane%20service." target="_blank" class="btn-cat-primary w-full text-center">
               Request Similar Lifting Solution
             </a>
           </div>
@@ -561,10 +561,10 @@ const SNC_FLEET_VEHICLES = [
     heading: "Speed: 38 km/h | ETA: 18 mins"
   },
   {
-    id: "SNC-HYD-5001",
+    id: "SNC-ACE-1201",
     reg: "TN-57-CD-3109",
-    name: "50T Hydraulic Telescopic Mobile Crane",
-    capacity: "50 Ton Heavy Lift",
+    name: "ACE 12XW Pick & Carry Mobile Crane",
+    capacity: "12 Ton Hydraulic",
     status: "standby",
     statusText: "Standby at Head Office Yard",
     location: "Kullanampatti Petrol Bunk, Dindigul",
@@ -573,16 +573,16 @@ const SNC_FLEET_VEHICLES = [
     topPercent: 38,
     leftPercent: 52,
     operator: "R. Sundararaj & Team",
-    riggingCrew: "4 Heavy Rigging Specialists",
+    riggingCrew: "2 Rigging Specialists",
     fuelLevel: "100%",
-    boomReach: "42.0 Meters",
+    boomReach: "12.2 Meters",
     heading: "Ready for Instant Dispatch (24/7)"
   },
   {
-    id: "SNC-REC-4001",
+    id: "SNC-REC-1602",
     reg: "TN-57-ER-7788",
-    name: "Heavy Commercial Breakdown Recovery Unit",
-    capacity: "40 Ton Towing & Recovery",
+    name: "ACE 16XW Highway Recovery Crane",
+    capacity: "16 Ton Hydraulic Rescue",
     status: "active",
     statusText: "Highway Breakdown Rescue (NH-44)",
     location: "Vedasandur Toll Plaza, NH-44",
@@ -591,16 +591,16 @@ const SNC_FLEET_VEHICLES = [
     topPercent: 22,
     leftPercent: 44,
     operator: "P. Vignesh & Rescue Team",
-    riggingCrew: "Heavy Winch Technicians",
+    riggingCrew: "Hydraulic Rescue Technicians",
     fuelLevel: "76%",
-    boomReach: "Twin Heavy Underlift",
-    heading: "Active Towing Operation"
+    boomReach: "15.8 Meters + Hydraulic Winch",
+    heading: "Active Highway Recovery Operation"
   },
   {
-    id: "SNC-CRN-1001",
+    id: "SNC-ACE-1603",
     reg: "TN-57-HZ-1100",
-    name: "100T All-Terrain Heavy Crane",
-    capacity: "100 Ton All-Terrain",
+    name: "ACE 16XW Heavy Hydraulic Mobile Crane",
+    capacity: "16 Ton Heavy Hydraulic",
     status: "standby",
     statusText: "Yard Standby / Scheduled Night Lift",
     location: "Ponnagaram Hub Yard, Dindigul",
@@ -609,9 +609,9 @@ const SNC_FLEET_VEHICLES = [
     topPercent: 42,
     leftPercent: 60,
     operator: "S. Arumugam (Master Rigger)",
-    riggingCrew: "5 Industrial Riggers",
+    riggingCrew: "3 Industrial Riggers",
     fuelLevel: "92%",
-    boomReach: "58.0 Meters",
+    boomReach: "15.8 Meters",
     heading: "Dispatch Available in 15 mins"
   }
 ];
@@ -762,11 +762,11 @@ window.selectVehicle = function(vehicleId) {
         </div>
       </div>
       <div class="mt-6 flex flex-col sm:flex-row gap-3">
-        <a href="tel:+917373399937" class="btn-cat-primary flex-1 text-center">
+        <a href="tel:+917373399936" class="btn-cat-primary flex-1 text-center">
           <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
           Direct Dispatch Call
         </a>
-        <a href="https://wa.me/917373399937?text=Dispatch%20Inquiry%20for%20Crane%20${v.id}%20(${v.reg})%20at%20${encodeURIComponent(v.location)}" target="_blank" rel="noopener noreferrer" class="btn-cat-secondary flex-1 text-center">
+        <a href="https://wa.me/917373399936?text=Dispatch%20Inquiry%20for%20Crane%20${v.id}%20(${v.reg})%20at%20${encodeURIComponent(v.location)}" target="_blank" rel="noopener noreferrer" class="btn-cat-secondary flex-1 text-center">
           WhatsApp Dispatch
         </a>
       </div>
@@ -800,33 +800,28 @@ function initLoadCalculator() {
     }
 
     let recommendedModel = "";
-    let capacityTons = 0;
+    let capacityLabel = "";
     let safetyMargin = "99.8% Safe Lift Index";
 
-    if (weight <= 12 && radius <= 10 && height <= 14) {
-      recommendedModel = "ACE 14XW Pick & Carry Mobile Crane";
-      capacityTons = 14;
-    } else if (weight <= 15 && radius <= 14 && height <= 18) {
-      recommendedModel = "ACE 16XW Heavy Hydraulic Mobile Crane";
-      capacityTons = 16;
-    } else if (weight <= 45 && radius <= 25 && height <= 38) {
-      recommendedModel = "50-Ton Telescopic Hydraulic Crane";
-      capacityTons = 50;
-    } else if (weight <= 75 && radius <= 35 && height <= 50) {
-      recommendedModel = "80-Ton Rough Terrain Heavy Crane";
-      capacityTons = 80;
-    } else if (weight <= 120 && radius <= 45 && height <= 65) {
-      recommendedModel = "150-Ton All-Terrain Heavy Crane";
-      capacityTons = 150;
+    if (weight <= 12 && radius <= 10 && height <= 13) {
+      recommendedModel = "ACE 12XW Pick & Carry Mobile Crane (12 Ton)";
+      capacityLabel = "12T";
+    } else if (weight <= 14 && radius <= 12 && height <= 15) {
+      recommendedModel = "ACE 14XW Pick & Carry Mobile Crane (14 Ton)";
+      capacityLabel = "14T";
+    } else if (weight <= 16 && radius <= 15 && height <= 18) {
+      recommendedModel = "ACE 16XW Heavy Hydraulic Mobile Crane (16 Ton)";
+      capacityLabel = "16T";
     } else {
-      recommendedModel = "250-Ton Heavy All-Terrain / Dual Crane Tandem Lift";
-      capacityTons = 250;
+      recommendedModel = "Dual ACE 12T–16T Synchronized Tandem Lift (Consult Dispatch)";
+      capacityLabel = "12T–16T Tandem";
+      safetyMargin = "Site Feasibility Required";
     }
 
     resultCard.innerHTML = `
       <div class="bg-black/90 p-6 border-2 border-cat-yellow rounded-sm">
         <div class="flex items-center justify-between border-b border-zinc-800 pb-3 mb-3">
-          <span class="text-xs uppercase font-extrabold text-cat-yellow">Engineered Recommendation</span>
+          <span class="text-xs uppercase font-extrabold text-cat-yellow">Engineered Recommendation (12T–16T Fleet)</span>
           <span class="text-xs font-bold text-green-400">${safetyMargin}</span>
         </div>
         <h4 class="text-xl font-black text-white uppercase">${recommendedModel}</h4>
@@ -834,8 +829,8 @@ function initLoadCalculator() {
         
         <div class="grid grid-cols-3 gap-2 mt-4 text-center">
           <div class="bg-zinc-900 p-2 border border-zinc-800">
-            <div class="text-[10px] text-gray-400 uppercase">Min Rating</div>
-            <div class="text-base font-black text-cat-yellow">${capacityTons}T</div>
+            <div class="text-[10px] text-gray-400 uppercase">Crane Class</div>
+            <div class="text-base font-black text-cat-yellow">${capacityLabel}</div>
           </div>
           <div class="bg-zinc-900 p-2 border border-zinc-800">
             <div class="text-[10px] text-gray-400 uppercase">Rigging Crew</div>
@@ -848,10 +843,10 @@ function initLoadCalculator() {
         </div>
 
         <div class="mt-4 flex flex-col sm:flex-row gap-2">
-          <a href="https://wa.me/917373399937?text=Hello%20SNC,%20I%20used%20your%20Load%20Calculator:%20Weight%20${weight}T,%20Radius%20${radius}m,%20Height%20${height}m.%20Recommended:%20${encodeURIComponent(recommendedModel)}.%20Please%20provide%20quotation." target="_blank" rel="noopener noreferrer" class="btn-cat-primary text-center flex-1 text-sm py-2.5">
+          <a href="https://wa.me/917373399936?text=Hello%20SNC,%20I%20used%20your%20Load%20Calculator:%20Weight%20${weight}T,%20Radius%20${radius}m,%20Height%20${height}m.%20Recommended:%20${encodeURIComponent(recommendedModel)}.%20Please%20provide%20quotation." target="_blank" rel="noopener noreferrer" class="btn-cat-primary text-center flex-1 text-sm py-2.5">
             Book This Crane on WhatsApp
           </a>
-          <a href="tel:+917373399937" class="btn-cat-secondary text-center text-sm py-2.5">
+          <a href="tel:+917373399936" class="btn-cat-secondary text-center text-sm py-2.5">
             Call Dispatch Now
           </a>
         </div>
@@ -934,7 +929,7 @@ function initBookingModal() {
 
       if (!window.validateSncPhone(phone, phoneInput)) return;
 
-      const whatsappUrl = `https://wa.me/917373399937?text=CRANE%20BOOKING%20REQUEST:%0AName:%20${encodeURIComponent(name)}%0APhone:%20${encodeURIComponent(phone)}%0ALocation:%20${encodeURIComponent(location)}%0ARequested%20Equipment:%20${encodeURIComponent(craneType)}%0ANotes:%20${encodeURIComponent(notes)}`;
+      const whatsappUrl = `https://wa.me/917373399936?text=CRANE%20BOOKING%20REQUEST:%0AName:%20${encodeURIComponent(name)}%0APhone:%20${encodeURIComponent(phone)}%0ALocation:%20${encodeURIComponent(location)}%0ARequested%20Equipment:%20${encodeURIComponent(craneType)}%0ANotes:%20${encodeURIComponent(notes)}`;
 
       showToast("Dispatch request submitted! Redirecting to 24/7 Operations Desk...");
       closeModal(modal);
