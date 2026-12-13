@@ -80,6 +80,7 @@ function initProjectSlider() {
   let currentIndex = 0;
   let autoplayTimer = null;
   const totalSlides = slides.length;
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function goToSlide(index) {
     if (index < 0) index = totalSlides - 1;
@@ -89,11 +90,14 @@ function initProjectSlider() {
     track.style.transform = `translateX(-${currentIndex * 100}%)`;
 
     thumbnails.forEach((thumb, i) => {
-      thumb.classList.toggle('active', i === currentIndex);
+      const isActive = i === currentIndex;
+      thumb.classList.toggle('active', isActive);
+      thumb.setAttribute('aria-current', String(isActive));
     });
   }
 
   function startAutoplay() {
+    if (prefersReducedMotion) return;
     stopAutoplay();
     autoplayTimer = setInterval(() => {
       goToSlide(currentIndex + 1);
@@ -130,6 +134,20 @@ function initProjectSlider() {
   if (carouselContainer) {
     carouselContainer.addEventListener('mouseenter', stopAutoplay);
     carouselContainer.addEventListener('mouseleave', startAutoplay);
+    carouselContainer.addEventListener('focusin', stopAutoplay);
+    carouselContainer.addEventListener('focusout', startAutoplay);
+
+    carouselContainer.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        goToSlide(currentIndex + 1);
+        stopAutoplay();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        goToSlide(currentIndex - 1);
+        stopAutoplay();
+      }
+    });
 
     // Touch swipe support
     let startX = 0;
