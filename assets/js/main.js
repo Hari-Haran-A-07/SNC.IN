@@ -924,37 +924,44 @@ function initBookingModal() {
   if (form) {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const name = document.getElementById('bookName')?.value || 'Valued Client';
-      const phone = document.getElementById('bookPhone')?.value || '';
-      const location = document.getElementById('bookLocation')?.value || 'Dindigul & Surrounding Region';
+      const name = document.getElementById('bookName')?.value.trim() || 'Valued Client';
+      const phoneInput = document.getElementById('bookPhone');
+      const phone = phoneInput?.value || '';
+      const location = document.getElementById('bookLocation')?.value.trim() || 'Dindigul & Surrounding Region';
       const craneType = document.getElementById('bookCraneType')?.value || 'Standard Mobile Crane';
-      const notes = document.getElementById('bookNotes')?.value || 'Immediate Requirement';
+      const notes = document.getElementById('bookNotes')?.value.trim() || 'Immediate Requirement';
 
-      // Validate Indian phone number format
-      const cleanPhone = phone.replace(/[\s\-\(\)\+]/g, '');
-      if (cleanPhone.length < 10) {
-        showToast("Please enter a valid 10-digit phone number.");
-        const phoneInput = document.getElementById('bookPhone');
-        if (phoneInput) {
-          phoneInput.focus();
-          phoneInput.classList.add('border-red-500');
-          setTimeout(() => phoneInput.classList.remove('border-red-500'), 3000);
-        }
-        return;
-      }
+      if (!window.validateSncPhone(phone, phoneInput)) return;
 
       const whatsappUrl = `https://wa.me/917373399937?text=CRANE%20BOOKING%20REQUEST:%0AName:%20${encodeURIComponent(name)}%0APhone:%20${encodeURIComponent(phone)}%0ALocation:%20${encodeURIComponent(location)}%0ARequested%20Equipment:%20${encodeURIComponent(craneType)}%0ANotes:%20${encodeURIComponent(notes)}`;
 
       showToast("Dispatch request submitted! Redirecting to 24/7 Operations Desk...");
-      if (modal) modal.classList.remove('open');
+      closeModal(modal);
       form.reset();
 
       setTimeout(() => {
-        window.open(whatsappUrl, '_blank');
+        window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
       }, 1000);
     });
   }
 }
+
+/**
+ * Validates an Indian or international contact phone number and highlights invalid inputs.
+ */
+window.validateSncPhone = function(phoneValue, phoneInput) {
+  const digits = String(phoneValue || '').replace(/[\s\-()+]/g, '');
+  if (!/^\d{10,15}$/.test(digits)) {
+    showToast("Please enter a valid 10-digit phone number.");
+    if (phoneInput) {
+      phoneInput.focus();
+      phoneInput.classList.add('border-red-500');
+      setTimeout(() => phoneInput.classList.remove('border-red-500'), 3000);
+    }
+    return false;
+  }
+  return true;
+};
 
 /* ============================================================
    7. ANIMATED STATS COUNTERS

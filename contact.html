@@ -373,17 +373,26 @@
   <script>
     function handleContactSubmit(e) {
       e.preventDefault();
-      const name = document.getElementById('contactName').value;
-      const phone = document.getElementById('contactPhone').value;
+      const name = document.getElementById('contactName').value.trim();
+      const phoneEl = document.getElementById('contactPhone');
+      const phone = phoneEl.value.trim();
       const craneType = document.getElementById('contactCraneType').value;
-      const location = document.getElementById('contactLocation').value;
-      const weight = document.getElementById('contactWeight').value;
+      const location = document.getElementById('contactLocation').value.trim();
+      const weight = document.getElementById('contactWeight').value.trim();
       const urgency = document.getElementById('contactUrgency').value;
-      const msg = document.getElementById('contactMessage').value;
+      const msg = document.getElementById('contactMessage').value.trim();
+
+      if (window.validateSncPhone && !window.validateSncPhone(phone, phoneEl)) return;
 
       const url = `https://wa.me/917373399937?text=CRANE%20INQUIRY%20FROM%20WEBSITE:%0AName:%20${encodeURIComponent(name)}%0APhone:%20${encodeURIComponent(phone)}%0AEquipment:%20${encodeURIComponent(craneType)}%0ALocation:%20${encodeURIComponent(location)}%0AWeight:%20${encodeURIComponent(weight)}%0AUrgency:%20${encodeURIComponent(urgency)}%0ADetails:%20${encodeURIComponent(msg)}`;
 
-      window.open(url, '_blank');
+      if (window.showToast) {
+        showToast("Inquiry verified! Connecting to SNC Dispatch on WhatsApp...");
+      }
+      e.target.reset();
+      setTimeout(() => {
+        window.open(url, '_blank', 'noopener,noreferrer');
+      }, 600);
     }
   </script>
   <script src="assets/js/main.js"></script>
