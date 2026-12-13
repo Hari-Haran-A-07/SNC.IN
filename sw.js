@@ -3,7 +3,7 @@
  * Provides offline caching for static assets and resilient performance
  */
 
-const CACHE_NAME = 'snc-crane-v1.2.0';
+const CACHE_NAME = 'snc-crane-v1.3.0';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -17,11 +17,13 @@ const CORE_ASSETS = [
   './404.html',
   './assets/css/style.css',
   './assets/css/crane-loader.css',
+  './assets/js/intro-animation.js',
   './assets/js/main.js',
   './assets/js/crane-audio.js',
   './assets/js/crane-engine.js',
   './assets/js/crane-loader.js',
   './assets/images/snc-official-logo.png',
+  './assets/images/snc-hanuman-emblem-dark.png',
   './assets/images/favicon.svg',
   './assets/images/snc-logo.svg',
   './manifest.json'

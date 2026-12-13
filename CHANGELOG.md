@@ -4,6 +4,17 @@ All notable changes to the SNC enterprise platform are documented in this file.
 
 ---
 
+## [1.4.0] — 2026-12-13 — Initial Intro Animation & Ambient Looping Emblem
+
+### Added
+- **Branding Asset**: Extracted transparent yellow-and-black Hanuman + SNC mountain emblem (`assets/images/snc-hanuman-emblem-dark.png`) for matte-black `#111111` staging
+- **Initial Intro Overlay**: Added `#intro-overlay` on `index.html` playing first before the existing 3D crane-lifting preloader (`crane-loader.js`), featuring golden mountain-peak ambient glow, slow upward-drifting yellow embers (`<canvas>`), gentle localized sash ripple, Skip Intro (`#skip-btn`), Escape dismissal, and optional `snc-intro.mp4` video slot
+- **Homepage Header Looping Emblem**: Integrated `#snc-hero-emblem-stage` in the homepage hero and a `Replay Intro` trigger while preserving all existing crane loader and automation animations
+- **Motion Engine**: Created `assets/js/intro-animation.js` with `IntersectionObserver` scroll-triggered `.snc-reveal` animations across all pages (`prefers-reduced-motion` compliant)
+- **PWA**: Updated `sw.js` cache to `snc-crane-v1.3.0` with `intro-animation.js` and `snc-hanuman-emblem-dark.png`
+
+---
+
 ## [1.3.0] — 2026-12-13 — Official Logo Branding, Popups & Poppins Typography
 
 ### Added

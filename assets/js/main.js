@@ -1141,8 +1141,12 @@ function initWelcomePopup() {
   let attempts = 0;
   const tryOpenWelcome = () => {
     attempts += 1;
+    const intro = document.getElementById('intro-overlay');
+    const introActive = intro && !intro.classList.contains('fade-out');
     const loader = document.querySelector('.crane-preloader:not(.hidden), #cranePreloader:not(.hidden)');
-    if (loader && getComputedStyle(loader).display !== 'none' && getComputedStyle(loader).opacity !== '0' && attempts < 14) {
+    const loaderActive = loader && getComputedStyle(loader).display !== 'none' && getComputedStyle(loader).opacity !== '0';
+
+    if ((introActive || loaderActive) && attempts < 30) {
       setTimeout(tryOpenWelcome, 500);
       return;
     }
