@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCounters();
   initServiceWorker();
   initCopyrightYear();
+  initBackToTop();
 });
 
 /* ============================================================
@@ -1046,4 +1047,36 @@ function initCopyrightYear() {
   const yearSpans = document.querySelectorAll('.snc-current-year');
   const year = new Date().getFullYear();
   yearSpans.forEach(el => { el.textContent = year; });
+}
+
+/* ============================================================
+   11. BACK TO TOP BUTTON
+   ============================================================ */
+function initBackToTop() {
+  if (document.getElementById('sncBackToTop')) return;
+
+  const btn = document.createElement('button');
+  btn.id = 'sncBackToTop';
+  btn.type = 'button';
+  btn.className = 'snc-back-to-top';
+  btn.setAttribute('aria-label', 'Back to top');
+  btn.setAttribute('title', 'Back to top');
+  btn.innerHTML = `
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.75" viewBox="0 0 24 24" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+  `;
+  document.body.appendChild(btn);
+
+  const toggleVisibility = () => {
+    btn.classList.toggle('visible', window.scrollY > 400);
+  };
+
+  window.addEventListener('scroll', toggleVisibility, { passive: true });
+  toggleVisibility();
+
+  btn.addEventListener('click', () => {
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+  });
 }

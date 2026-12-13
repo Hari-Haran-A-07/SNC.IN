@@ -819,7 +819,7 @@ h1, h2, h3, h4, h5, h6 {
   }
 
   .cat-navbar, .cat-top-bar, footer, .btn-cat-primary, .btn-cat-emergency,
-  .snc-modal-backdrop, .snc-toast, #mobileDrawer, .close-modal-trigger {
+  .snc-modal-backdrop, .snc-toast, #mobileDrawer, .close-modal-trigger, .snc-back-to-top {
     display: none !important;
   }
 
@@ -868,4 +868,38 @@ textarea:focus-visible {
   .animate-bounce {
     animation: none !important;
   }
+}
+
+/* Back to Top Floating Action Button */
+.snc-back-to-top {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 46px;
+  height: 46px;
+  background-color: var(--cat-yellow);
+  color: var(--cat-black);
+  border: 2px solid var(--cat-black);
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2500;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease, background-color 0.2s ease;
+}
+
+.snc-back-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.snc-back-to-top:hover {
+  background-color: var(--cat-yellow-hover);
+  transform: translateY(-2px);
 }
