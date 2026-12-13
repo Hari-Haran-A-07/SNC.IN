@@ -4,6 +4,27 @@ All notable changes to the SNC enterprise platform are documented in this file.
 
 ---
 
+## [1.2.0] — 2026-12-13 — Accessibility, Navigation & UX Polish
+
+### Added
+- **Config**: `.editorconfig` for consistent UTF-8, LF line endings, and 2-space indentation
+- **A11y**: Skip-to-content links and `<main id="main-content">` landmarks across `fleet.html`, `emergency.html`, `projects.html`, `contact.html`, and `tracking.html`
+- **A11y**: `Escape` key dismissal, `role="dialog"`, `aria-modal`, and `aria-expanded` state management for modals and mobile drawer
+- **A11y**: Keyboard `ArrowLeft`/`ArrowRight` navigation, focus pause, and `prefers-reduced-motion` handling on the project carousel
+- **Forms**: Shared `window.validateSncPhone` validator and toast dispatch feedback on contact and emergency forms
+- **UI**: Caterpillar-styled floating Back-to-Top button (`.snc-back-to-top`) with print suppression
+- **UI**: Wired `.snc-current-year` auto-updating spans across all HTML footers and added favicon/manifest/`main.js` to `404.html`
+
+### Fixed
+- **Links**: Corrected missing `+91` country code in `index.html` secondary emergency telephone link and added `rel="noopener noreferrer"` to external `target="_blank"` links
+- **Navigation**: Added missing `3D Automation Lab` link to mobile drawers on all subpages
+
+### Changed
+- **PWA**: Upgraded `sw.js` cache (`snc-crane-v1.1.0`) with favicon/logo/404 precaching and same-origin runtime caching
+- **SEO**: Refreshed `sitemap.xml` `<lastmod>` timestamps to `2026-12-13`
+
+---
+
 ## [1.1.0] — 2026-11-13 — Platform Quality & SEO Hardening
 
 ### Added
