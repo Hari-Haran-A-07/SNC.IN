@@ -3,7 +3,7 @@
  * Provides offline caching for static assets and resilient performance
  */
 
-const CACHE_NAME = 'snc-crane-v1.0.0';
+const CACHE_NAME = 'snc-crane-v1.1.0';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -13,12 +13,16 @@ const CORE_ASSETS = [
   './projects.html',
   './tracking.html',
   './contact.html',
+  './crane-automation.html',
+  './404.html',
   './assets/css/style.css',
   './assets/css/crane-loader.css',
   './assets/js/main.js',
   './assets/js/crane-audio.js',
   './assets/js/crane-engine.js',
   './assets/js/crane-loader.js',
+  './assets/images/favicon.svg',
+  './assets/images/snc-logo.svg',
   './manifest.json'
 ];
 
@@ -60,6 +64,10 @@ self.addEventListener('fetch', (event) => {
         return cachedResponse;
       }
       return fetch(event.request).then((networkResponse) => {
+        if (networkResponse && networkResponse.status === 200 && event.request.url.startsWith(self.location.origin)) {
+          const responseClone = networkResponse.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, responseClone));
+        }
         return networkResponse;
       }).catch(() => {
         // Fallback for HTML documents if offline
