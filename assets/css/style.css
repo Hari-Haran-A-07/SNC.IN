@@ -1,5 +1,5 @@
 /* SRI NEYA CRANE SERVICES (SNC) - Caterpillar Industrial Design System */
-@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
 
 :root {
   --cat-yellow: #FFCD11;
@@ -16,8 +16,8 @@
   --cat-gray-text: #9E9E9E;
   --cat-gray-subtext: #BBBBBB;
   --cat-white: #FFFFFF;
-  --font-heading: 'Barlow', 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 * {
@@ -102,7 +102,7 @@ h1, h2, h3, h4, h5, h6 {
   );
 }
 
-/* ACE-style Stencil SNC Logo System */
+/* Official SNC Hanuman Emblem Logo System */
 .snc-emblem-logo {
   display: inline-flex;
   align-items: center;
@@ -112,22 +112,69 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .snc-logo-img {
-  height: 48px;
-  width: auto;
-  max-width: 220px;
-  object-fit: contain;
-  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.6));
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), filter 0.25s ease;
+  height: 50px;
+  width: 50px;
+  border-radius: 4px;
+  border: 2px solid var(--cat-yellow);
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
 }
 
 .snc-logo-img-lg {
-  height: 64px;
-  width: auto;
+  height: 68px;
+  width: 68px;
+}
+
+.snc-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.08;
+}
+
+.snc-brand-title {
+  font-family: var(--font-heading);
+  font-weight: 900;
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  color: var(--cat-yellow);
+  text-transform: uppercase;
+}
+
+.snc-brand-subtitle {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: var(--cat-white);
+  text-transform: uppercase;
+  margin-top: 2px;
 }
 
 .snc-emblem-logo:hover .snc-logo-img {
   transform: scale(1.05);
-  filter: drop-shadow(0 0 14px rgba(255, 205, 17, 0.45));
+  box-shadow: 0 0 16px rgba(255, 205, 17, 0.5);
+}
+
+.snc-modal-logo {
+  width: 52px;
+  height: 52px;
+  border-radius: 4px;
+  border: 2px solid var(--cat-yellow);
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+}
+
+.snc-welcome-emblem {
+  width: 112px;
+  height: 112px;
+  border-radius: 8px;
+  border: 3px solid var(--cat-yellow);
+  object-fit: cover;
+  margin: 0 auto;
+  box-shadow: 0 0 28px rgba(255, 205, 17, 0.35);
 }
 
 /* Industrial Buttons */

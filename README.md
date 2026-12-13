@@ -53,7 +53,7 @@ Designed strictly following the **Caterpillar Corporate Design System** ([career
 ## 🛠️ Technical Stack
 - **Frontend:** HTML5, Tailwind CSS v3 (CDN), Vanilla JavaScript (ES2020)
 - **Design System:** Caterpillar Corporate Design System (Industrial Yellow `#FFCD11`)
-- **Fonts:** Barlow (headings), Inter (body) via Google Fonts
+- **Fonts:** Poppins via Google Fonts
 - **Icons:** Font Awesome 6.5.1
 - **PWA:** Web App Manifest + Service Worker with offline caching
 - **SEO:** robots.txt, sitemap.xml, JSON-LD, Open Graph, Twitter Cards
@@ -89,10 +89,11 @@ SNC.IN/
     │   ├── crane-audio.js  — Chain Sound Engine
     │   └── crane-loader.js — Preloader Controller
     └── images/
-        ├── snc-logo.svg    — ACE-style SNC Emblem
-        ├── snc-icon.svg    — Compact SNC Badge
-        ├── favicon.svg     — Browser Favicon
-        └── project-*.jpg  — Field Photography
+        ├── snc-official-logo.png — Official Hanuman & SNC Emblem
+        ├── snc-logo.svg          — Legacy ACE-style SNC Emblem
+        ├── snc-icon.svg          — Compact SNC Badge
+        ├── favicon.svg           — Browser Favicon
+        └── project-*.jpg         — Field Photography
 ```
 
 ---

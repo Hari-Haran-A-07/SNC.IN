@@ -9,12 +9,29 @@ document.addEventListener('DOMContentLoaded', () => {
   initWorksDashboard();
   initFleetTracker();
   initLoadCalculator();
+  initWelcomePopup();
   initBookingModal();
   initCounters();
   initServiceWorker();
   initCopyrightYear();
   initBackToTop();
 });
+
+/**
+ * Shared HTML helper rendering a popup header with the official SNC Hanuman emblem logo.
+ */
+function getOfficialModalHeaderHtml(badgeText, title, subtitle = '') {
+  return `
+    <div class="flex items-center gap-4 border-b border-zinc-700 pb-4 mb-4 pr-10">
+      <img src="assets/images/snc-official-logo.png" alt="SNC Official Logo" class="snc-modal-logo" />
+      <div>
+        <span class="bg-cat-yellow text-black font-extrabold text-xs px-2 py-0.5 uppercase tracking-wider">${badgeText}</span>
+        <h3 class="text-lg sm:text-xl font-black text-white mt-1 uppercase">${title}</h3>
+        ${subtitle ? `<p class="text-xs text-cat-yellow font-bold uppercase mt-0.5">${subtitle}</p>` : ''}
+      </div>
+    </div>
+  `;
+}
 
 /* ============================================================
    1. MOBILE NAVIGATION & HEADER
@@ -474,12 +491,7 @@ window.openWorkDetail = function(workId) {
 
   content.innerHTML = `
     <div class="p-6">
-      <div class="flex items-center justify-between border-b border-zinc-700 pb-4 mb-4">
-        <div>
-          <span class="bg-cat-yellow text-black font-extrabold text-xs px-2 py-0.5 uppercase tracking-wider">${work.id}</span>
-          <h3 class="text-xl font-black text-white mt-1 uppercase">${work.title}</h3>
-        </div>
-      </div>
+      ${getOfficialModalHeaderHtml(work.id, work.title)}
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div>
           <img src="${work.image}" alt="${work.title}" class="w-full h-64 object-cover border-2 border-zinc-700 rounded-sm" />
@@ -507,7 +519,7 @@ window.openWorkDetail = function(workId) {
             ${work.description}
           </div>
           <div class="pt-2">
-            <a href="https://wa.me/917373399936?text=Hello%20SNC,%20I%20saw%20project%20${work.id}%20(${encodeURIComponent(work.title)})%20and%20need%20a%20similar%20crane%20service." target="_blank" class="btn-cat-primary w-full text-center">
+            <a href="https://wa.me/917373399936?text=Hello%20SNC,%20I%20saw%20project%20${work.id}%20(${encodeURIComponent(work.title)})%20and%20need%20a%20similar%20crane%20service." target="_blank" rel="noopener noreferrer" class="btn-cat-primary w-full text-center">
               Request Similar Lifting Solution
             </a>
           </div>
@@ -725,13 +737,7 @@ window.selectVehicle = function(vehicleId) {
 
   content.innerHTML = `
     <div class="p-6">
-      <div class="flex items-center justify-between border-b border-zinc-700 pb-4 mb-4">
-        <div>
-          <span class="bg-cat-yellow text-black font-extrabold text-xs px-2 py-0.5 uppercase">${v.id}</span>
-          <h3 class="text-xl font-black text-white mt-1 uppercase">${v.name}</h3>
-          <p class="text-xs text-cat-yellow font-bold uppercase">Registration: ${v.reg}</p>
-        </div>
-      </div>
+      ${getOfficialModalHeaderHtml(v.id, v.name, `Registration: ${v.reg}`)}
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div class="bg-zinc-900 p-3.5 border border-zinc-800">
           <div class="text-xs text-gray-400 uppercase font-bold">Current Status</div>
@@ -1074,4 +1080,80 @@ function initBackToTop() {
     const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
   });
+}
+
+/* ============================================================
+   12. OFFICIAL BRAND WELCOME POP-IN MODAL
+   ============================================================ */
+function initWelcomePopup() {
+  if (document.getElementById('sncWelcomeModal')) return;
+  if (window.location.pathname.endsWith('404.html')) return;
+
+  try {
+    if (sessionStorage.getItem('sncWelcomeSeen') === '1') return;
+  } catch (_) {}
+
+  const welcomeModal = document.createElement('div');
+  welcomeModal.id = 'sncWelcomeModal';
+  welcomeModal.className = 'snc-modal-backdrop';
+  welcomeModal.innerHTML = `
+    <div class="snc-modal-content max-w-md p-6 sm:p-8 text-center">
+      <button type="button" class="snc-modal-close close-modal-trigger" aria-label="Close Welcome Popup">&times;</button>
+      <div class="space-y-4">
+        <img src="assets/images/snc-official-logo.png" alt="Sri Neya Crane Services Official Logo" class="snc-welcome-emblem" />
+        <div>
+          <span class="inline-block bg-cat-yellow text-black text-[11px] font-extrabold uppercase tracking-widest px-2.5 py-0.5">24/7 HEAVY LIFTING &amp; RIGGING</span>
+          <h3 class="text-xl sm:text-2xl font-black uppercase text-white mt-2">Sri Neya Crane Services</h3>
+          <p class="text-xs sm:text-sm text-zinc-300 mt-1.5 leading-relaxed">
+            Dindigul's trusted <strong class="text-cat-yellow">12T to 16T</strong> ACE hydraulic mobile crane fleet &amp; highway breakdown rescue.
+          </p>
+        </div>
+        <div class="bg-zinc-900 border border-zinc-800 p-3 rounded-sm text-xs text-zinc-300">
+          Direct 24/7 Dispatch: <a href="tel:+917373399936" class="text-cat-yellow font-extrabold hover:underline">+91 7373399936</a>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+          <button type="button" id="welcomeBookBtn" class="btn-cat-primary flex-1 text-xs py-3">
+            <i class="fa-solid fa-calendar-check"></i> Book 12T–16T Crane
+          </button>
+          <a href="tel:+917373399936" class="btn-cat-secondary flex-1 text-xs py-3 text-center">
+            <i class="fa-solid fa-phone"></i> Call Dispatch
+          </a>
+        </div>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(welcomeModal);
+
+  const bookBtn = document.getElementById('welcomeBookBtn');
+  if (bookBtn) {
+    bookBtn.addEventListener('click', () => {
+      welcomeModal.classList.remove('open');
+      welcomeModal.setAttribute('aria-hidden', 'true');
+      const bookingTrigger = document.querySelector('.open-booking-modal');
+      if (bookingTrigger) {
+        bookingTrigger.click();
+      } else {
+        window.location.href = 'contact.html';
+      }
+    });
+  }
+
+  let attempts = 0;
+  const tryOpenWelcome = () => {
+    attempts += 1;
+    const loader = document.querySelector('.crane-preloader:not(.hidden), #cranePreloader:not(.hidden)');
+    if (loader && getComputedStyle(loader).display !== 'none' && getComputedStyle(loader).opacity !== '0' && attempts < 14) {
+      setTimeout(tryOpenWelcome, 500);
+      return;
+    }
+    if (!document.querySelector('.snc-modal-backdrop.open')) {
+      welcomeModal.classList.add('open');
+      welcomeModal.setAttribute('aria-hidden', 'false');
+      try {
+        sessionStorage.setItem('sncWelcomeSeen', '1');
+      } catch (_) {}
+    }
+  };
+
+  setTimeout(tryOpenWelcome, 700);
 }

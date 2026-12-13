@@ -4,6 +4,18 @@ All notable changes to the SNC enterprise platform are documented in this file.
 
 ---
 
+## [1.3.0] — 2026-12-13 — Official Logo Branding, Popups & Poppins Typography
+
+### Added
+- **Branding**: Integrated the official Hanuman + SNC mountain emblem (`assets/images/snc-official-logo.png`) across all navbars, mobile drawers, footers, favicons, Apple touch icons, Open Graph/Twitter previews, and PWA `manifest.json`
+- **Popups & Modals**: Added official logo badges across `#bookingModal`, `openWorkDetail()`, `selectVehicle()`, and a new session-gated welcome pop-in modal (`initWelcomePopup()`) in `assets/js/main.js`
+
+### Changed
+- **Typography**: Switched website heading and body font stack across `assets/css/style.css` and all HTML Tailwind configs to **Poppins** (Google Fonts)
+- **PWA**: Bumped `sw.js` cache to `snc-crane-v1.2.0` and added `snc-official-logo.png` to `CORE_ASSETS`
+
+---
+
 ## [1.2.1] — 2026-12-13 — Hotline & 12T–16T Fleet Standardization
 
 ### Changed

@@ -14,8 +14,8 @@
   <link rel="canonical" href="https://hari-haran-a-07.github.io/SNC.IN/fleet.html">
 
   <!-- Favicon & PWA Icons -->
-  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
-  <link rel="apple-touch-icon" href="assets/images/favicon.svg">
+  <link rel="icon" type="image/png" href="assets/images/snc-official-logo.png">
+  <link rel="apple-touch-icon" href="assets/images/snc-official-logo.png">
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#FFCD11">
 
@@ -24,6 +24,7 @@
   <meta property="og:url" content="https://hari-haran-a-07.github.io/SNC.IN/fleet.html">
   <meta property="og:title" content="Fleet & Equipment Catalog (12T - 16T) | SRI NEYA CRANE SERVICES">
   <meta property="og:description" content="Explore our specialized 12T to 16T mobile hydraulic crane fleet: ACE 12XW, ACE 14XW, and ACE 16XW for industrial rigging and 24/7 recovery.">
+  <meta property="og:image" content="https://hari-haran-a-07.github.io/SNC.IN/assets/images/snc-official-logo.png">
   <meta property="og:site_name" content="Sri Neya Crane Services">
   <meta property="og:locale" content="en_IN">
 
@@ -32,6 +33,7 @@
   <meta name="twitter:url" content="https://hari-haran-a-07.github.io/SNC.IN/fleet.html">
   <meta name="twitter:title" content="Fleet & Equipment Catalog (12T - 16T) | SRI NEYA CRANE SERVICES">
   <meta name="twitter:description" content="Explore our specialized 12T to 16T mobile hydraulic crane fleet: ACE 12XW, ACE 14XW, and ACE 16XW.">
+  <meta name="twitter:image" content="https://hari-haran-a-07.github.io/SNC.IN/assets/images/snc-official-logo.png">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -49,8 +51,8 @@
             }
           },
           fontFamily: {
-            heading: ['Barlow', 'Montserrat', 'sans-serif'],
-            body: ['Inter', 'sans-serif']
+            heading: ['Poppins', 'sans-serif'],
+            body: ['Poppins', 'sans-serif']
           }
         }
       }
@@ -90,7 +92,11 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-20">
         <a href="index.html" class="snc-emblem-logo">
-          <img src="assets/images/snc-logo.svg" alt="SNC - Sri Neya Crane Services" class="snc-logo-img">
+          <img src="assets/images/snc-official-logo.png" alt="SNC - Sri Neya Crane Services Official Logo" class="snc-logo-img">
+          <div class="snc-brand-text">
+            <span class="snc-brand-title">SRI NEYA</span>
+            <span class="snc-brand-subtitle">CRANE SERVICES</span>
+          </div>
         </a>
 
         <nav class="hidden xl:flex items-center space-x-1">
@@ -133,7 +139,7 @@
   <div id="mobileDrawer" class="hidden fixed inset-0 z-50 bg-black/95 flex flex-col p-6 overflow-y-auto">
     <div class="flex items-center justify-between border-b border-zinc-800 pb-4">
       <a href="index.html" class="snc-emblem-logo">
-        <div class="snc-triangle-badge"></div>
+        <img src="assets/images/snc-official-logo.png" alt="SNC - Sri Neya Crane Services Official Logo" class="snc-logo-img">
         <div class="snc-brand-text">
           <span class="snc-brand-title">SRI NEYA</span>
           <span class="snc-brand-subtitle">CRANE SERVICES</span>
@@ -379,7 +385,7 @@
       <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-zinc-800">
         <div class="md:col-span-2 space-y-3">
           <a href="index.html" class="snc-emblem-logo">
-            <div class="snc-triangle-badge"></div>
+            <img src="assets/images/snc-official-logo.png" alt="SNC - Sri Neya Crane Services Official Logo" class="snc-logo-img">
             <div class="snc-brand-text">
               <span class="snc-brand-title">SRI NEYA</span>
               <span class="snc-brand-subtitle">CRANE SERVICES</span>
@@ -413,9 +419,12 @@
   <div id="bookingModal" class="snc-modal-backdrop">
     <div class="snc-modal-content p-6 sm:p-8">
       <button id="closeBookingModal" class="snc-modal-close">&times;</button>
-      <div class="border-b border-zinc-700 pb-4 mb-5">
-        <span class="text-xs uppercase font-extrabold text-cat-yellow tracking-widest">SRI NEYA CRANE SERVICES</span>
-        <h3 class="text-2xl font-black uppercase text-white mt-1">Book Heavy Equipment</h3>
+      <div class="border-b border-zinc-700 pb-4 mb-5 flex items-center gap-4 pr-10">
+        <img src="assets/images/snc-official-logo.png" alt="SNC Official Logo" class="snc-modal-logo">
+        <div>
+          <span class="text-xs uppercase font-extrabold text-cat-yellow tracking-widest">SRI NEYA CRANE SERVICES</span>
+          <h3 class="text-2xl font-black uppercase text-white mt-0.5">Book Crane Equipment</h3>
+        </div>
       </div>
       <form id="craneBookingForm" class="space-y-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">

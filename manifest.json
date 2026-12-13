@@ -10,10 +10,15 @@
   "categories": ["business", "productivity", "utilities"],
   "icons": [
     {
+      "src": "assets/images/snc-official-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
       "src": "assets/images/favicon.svg",
       "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "type": "image/svg+xml"
     }
   ]
 }
